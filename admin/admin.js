@@ -84,6 +84,24 @@
       'confirm.season': 'Obrisati sezonu?',
       'confirm.season.text': '{range}. Gosti tada neće moći birati te datume.',
       'session': 'Na ovom ste uređaju prijavljeni do {date}.',
+      'stats.title': 'Statistika',
+      'stats.period': 'Razdoblje',
+      'stats.30': 'Zadnjih 30 dana',
+      'stats.90': 'Zadnjih 90 dana',
+      'stats.365': 'Zadnjih godinu dana',
+      'stats.text': 'Anonimni brojevi, bez kolačića. Vaši posjeti s ovog uređaja se ne broje.',
+      'stats.empty': 'Još nema podataka za ovo razdoblje.',
+      'stats.lang': 'Jezik',
+      'stats.source': 'Odakle dolaze',
+      'stats.total': 'Ukupno',
+      'stats.visit': 'Posjeti',
+      'stats.dates': 'Odabrani datumi',
+      'stats.inquiry': 'Upiti',
+      'stats.whatsapp': 'WhatsApp klik',
+      'src.direct': 'Izravno / nepoznato',
+      'src.search': 'Druge tražilice',
+      'src.ai': 'AI asistenti',
+      'src.other': 'Druge stranice',
       'err.invalid_date': 'Odaberite oba datuma.',
       'err.end_before_start': 'Drugi datum mora biti nakon prvoga.',
       'err.booking_overlap': 'Ti se datumi preklapaju s postojećom rezervacijom.',
@@ -171,6 +189,24 @@
       'confirm.season': 'Delete this season?',
       'confirm.season.text': '{range}. Guests won’t be able to pick these dates.',
       'session': 'You’re signed in on this device until {date}.',
+      'stats.title': 'Statistics',
+      'stats.period': 'Period',
+      'stats.30': 'Last 30 days',
+      'stats.90': 'Last 90 days',
+      'stats.365': 'Last 12 months',
+      'stats.text': 'Anonymous counts, no cookies. Your own visits from this device aren’t counted.',
+      'stats.empty': 'No data for this period yet.',
+      'stats.lang': 'Language',
+      'stats.source': 'Where from',
+      'stats.total': 'Total',
+      'stats.visit': 'Visits',
+      'stats.dates': 'Dates picked',
+      'stats.inquiry': 'Enquiries',
+      'stats.whatsapp': 'WhatsApp clicks',
+      'src.direct': 'Direct / unknown',
+      'src.search': 'Other search engines',
+      'src.ai': 'AI assistants',
+      'src.other': 'Other sites',
       'err.invalid_date': 'Choose both dates.',
       'err.end_before_start': 'The second date must be after the first.',
       'err.booking_overlap': 'Those dates overlap an existing booking.',
@@ -428,6 +464,7 @@
     renderWeekdays();
     renderCalendar();
     renderLists();
+    renderStats();
   }
 
   /* ── Editor dialog ─────────────────────────────────────────────────── */
@@ -544,6 +581,58 @@
     });
   }
 
+  /* ── Statistics ────────────────────────────────────────────────────── */
+  var stats = null;
+  var EVENTS = ['visit', 'dates', 'inquiry', 'whatsapp'];
+  var LANG_NAME = { en: 'English', hr: 'Hrvatski', pl: 'Polski', de: 'Deutsch', sl: 'Slovenščina', cs: 'Čeština' };
+  var SOURCE_NAME = { google: 'Google', facebook: 'Facebook', instagram: 'Instagram', booking: 'Booking.com', airbnb: 'Airbnb' };
+
+  function statsTable(field, title, name) {
+    var groups = {}, total = {};
+    stats.rows.forEach(function (r) {
+      var g = groups[r[field]] = groups[r[field]] || {};
+      g[r.event] = (g[r.event] || 0) + r.n;
+      total[r.event] = (total[r.event] || 0) + r.n;
+    });
+    var table = document.createElement('table');
+    table.className = 'stats-table';
+    function row(parent, label, values, cls) {
+      var tr = parent.insertRow();
+      if (cls) tr.className = cls;
+      var th = document.createElement('th');
+      th.scope = 'row'; th.textContent = label; tr.appendChild(th);
+      values.forEach(function (v) { tr.insertCell().textContent = v; });
+    }
+    var head = table.createTHead().insertRow();
+    [title].concat(EVENTS.map(function (e) { return t('stats.' + e); })).forEach(function (text) {
+      var th = document.createElement('th');
+      th.scope = 'col'; th.textContent = text; head.appendChild(th);
+    });
+    var body = table.createTBody();
+    var counts = function (g) { return EVENTS.map(function (e) { return g[e] || 0; }); };
+    Object.keys(groups)
+      .sort(function (a, b) { return (groups[b].visit || 0) - (groups[a].visit || 0); })
+      .forEach(function (k) { row(body, name(k), counts(groups[k])); });
+    row(body, t('stats.total'), counts(total), 'total');
+    return table;
+  }
+
+  function renderStats() {
+    if (!stats) return;
+    var box = $('stats-body');
+    box.textContent = '';
+    if (!stats.rows.length) { box.textContent = t('stats.empty'); return; }
+    box.appendChild(statsTable('source', t('stats.source'), function (k) { return SOURCE_NAME[k] || t('src.' + k); }));
+    box.appendChild(statsTable('lang', t('stats.lang'), function (k) { return LANG_NAME[k] || k; }));
+  }
+
+  function loadStats() {
+    return api('GET', 'stats?days=' + $('stats-days').value).then(function (json) {
+      stats = json;
+      renderStats();
+    }, function (err) { stats = null; $('stats-body').textContent = errorText(err); });
+  }
+
   function load() {
     return api('GET', 'data').then(function (json) {
       accept(json);
@@ -554,6 +643,9 @@
         $('session-note').dataset.exp = json.sessionExpires;
       }
       show('app');
+      // js/track.js: don't count the hosts' own visits on this device.
+      try { localStorage.setItem('eva-no-track', '1'); } catch (e) { /* private mode */ }
+      loadStats();
     }, function (err) {
       if (err.status === 401) return show('login');
       show('login');
@@ -645,6 +737,8 @@
     openEditor('price', null, { start: start, end: end });
     setTimeout(function () { $('price-input').focus(); }, 50);
   });
+
+  $('stats-days').addEventListener('change', loadStats);
 
   $('copy-btn').addEventListener('click', function () {
     var y = copyYears();

@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
 
-  <link rel="stylesheet" href="/css/style.css?v=d198bdc1">
+  <link rel="stylesheet" href="/css/style.css?v=13ea1f58">
   <link rel="icon" type="image/png" href="/images/Ap_Eva_logo_800x800px-transparent.png">
   <link rel="apple-touch-icon" href="/images/Ap_Eva_logo_800x800px-transparent.png">
   <meta name="theme-color" content="#0e3a4a">
@@ -111,7 +111,7 @@
           "name": "Wann ist das Apartment verfügbar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Von Mai bis Oktober. Der Mindestaufenthalt beträgt 3 Nächte, Check-in ist von 14:00 bis 20:00 Uhr, Check-out bis 10:00 Uhr."
+            "text": "Von Juni bis September. Der Mindestaufenthalt beträgt 3 Nächte, Check-in ist von 14:00 bis 20:00 Uhr, Check-out bis 10:00 Uhr."
           }
         },
         {
@@ -663,12 +663,17 @@
     <div class="hero-overlay"></div>
 
     <div class="container hero-content">
-      <p class="hero-badge" data-i18n="index.hero.badge">Adriaküste · Kroatien</p>
-      <h1 data-i18n="index.hero.h1">Ihr erstklassiges Appartement in Orebić &amp; auf Pelješac</h1>
-      <p class="hero-subtitle" data-i18n="index.hero.subtitle">Erleben Sie den perfekten Familienurlaub an der Adriaküste. Eingebettet zwischen dem Charme von Orebić und der Brise von Viganj bietet unser Appartement eine ruhige Küstenflucht im Herzen von Kućište.</p>
+      <p class="hero-badge">
+        <span class="score-stars" aria-hidden="true">★★★★★</span>
+        <strong data-review-rating="">4.9</strong>
+        <span data-i18n="index.reviews.count" data-n="27">Basierend auf 27 Google-Bewertungen</span>
+      </p>
+      <h1 data-i18n="index.hero.h1">Blick auf Korčula, der Strand direkt gegenüber</h1>
+      <p class="hero-subtitle" data-i18n="index.hero.subtitle">Eva Apartman in Kućište auf Pelješac, nahe Orebić: zwei Schlafzimmer, bis zu 5 Gäste, private Terrasse mit Meerblick und kostenloser Parkplatz.</p>
     </div>
 
-    <!-- Booking bar: the facts a guest compares first, and the way to act on them. -->
+    <!-- Booking bar: price and stay dates. The date fields open #dates-dialog;
+         js/main.js fills them in and passes the dates on to contact.html. -->
     <div class="container hero-bar-wrap">
       <div class="hero-bar">
         <div class="hero-price-badge" aria-label="Price from €75 per night">
@@ -676,20 +681,16 @@
           <span class="hero-price-value" data-price-from="">€75</span>
           <span class="hero-price-unit" data-i18n="index.hero.price.unit">/ Nacht</span>
         </div>
-        <dl class="hero-facts">
-          <div class="stat-item">
-            <dt class="stat-label" data-i18n="index.stat.bedrooms">Schlafzimmer</dt>
-            <dd class="stat-number">2</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label" data-i18n="index.stat.guests">Max. Gäste</dt>
-            <dd class="stat-number">4–5</dd>
-          </div>
-          <div class="stat-item">
-            <dt class="stat-label" data-i18n="index.stat.area">Wohnfläche</dt>
-            <dd class="stat-number">67&nbsp;m²</dd>
-          </div>
-        </dl>
+        <div class="hero-dates">
+          <button type="button" class="hero-date" data-open-dates="" aria-haspopup="dialog">
+            <span class="hero-date-label" data-i18n="contact.cal.checkin">Check-in</span>
+            <span id="sel-start-date" class="hero-date-value empty" data-i18n="index.hero.pickdate">Datum wählen</span>
+          </button>
+          <button type="button" class="hero-date" data-open-dates="" aria-haspopup="dialog">
+            <span class="hero-date-label" data-i18n="contact.cal.checkout">Check-out</span>
+            <span id="sel-end-date" class="hero-date-value empty" data-i18n="index.hero.pickdate">Datum wählen</span>
+          </button>
+        </div>
         <a href="/de/contact.html" class="btn btn-accent hero-bar-btn" data-i18n="index.hero.btn.book">Aufenthalt buchen</a>
       </div>
     </div>
@@ -776,7 +777,7 @@
         <div class="about-content">
           <h2 id="about-heading" data-i18n="index.about.heading">Das Beste von Viganj und Orebić erleben</h2>
           <p data-i18n="index.about.p1">Eva Apartman ist ein wunderschön eingerichtetes Ferienappartement auf Pelješac, das Ihnen die Freiheit und den Komfort bietet, die Sie für einen unvergesslichen Adriaurlaub benötigen. Ideal in Kućište gelegen, bietet unser Zuhause eine ruhige Zuflucht unweit der lebhaften Windsurfszene von Viganj und des historischen Charmes von Orebić.</p>
-          <p data-i18n="index.about.p2">Das Appartement verfügt über ein helles, offenes Wohn- und Esszimmer, eine voll ausgestattete moderne Küche, ein geräumiges Schlafzimmer und ein privates Badezimmer. Treten Sie auf Ihre private Terrasse, atmen Sie die frische Meeresluft der Pelješac-Küste und genießen Sie Ihren Morgenkaffee mit Blick auf das kristallklare Wasser.</p>
+          <p data-i18n="index.about.p2">Das Appartement verfügt über ein helles, offenes Wohn- und Esszimmer, eine voll ausgestattete moderne Küche, zwei Schlafzimmer mit Doppelbett und ein privates Badezimmer. Treten Sie auf Ihre private Terrasse, atmen Sie die frische Meeresluft der Pelješac-Küste und genießen Sie Ihren Morgenkaffee mit Blick auf das kristallklare Wasser.</p>
           <p data-i18n="index.about.p3">Ob Familienurlaub in Kućište, ein romantischer Kurztrip in der Nähe von Orebić oder ein Soloabenteuer auf den Pelješac-Weinstraßen, Eva Apartman ist die perfekte Basis. Erleben Sie das Beste der kroatischen Küste mit allen modernen Annehmlichkeiten eines echten Zuhauses fernab von Zuhause.</p>
 
           <a href="/de/contact.html" class="btn btn-primary" data-i18n="index.about.btn">Appartement buchen</a>
@@ -808,7 +809,7 @@
           <ul role="list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"></line></svg><span data-i18n="index.fit.no1">Gruppen über 5 Personen: Das Apartment bietet Platz für höchstens 5 Gäste</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"></line></svg><span data-i18n="index.fit.no2">Wer Nachtleben sucht: Kućište ist ein ruhiges Dorf</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"></line></svg><span data-i18n="index.fit.no3">Aufenthalte von November bis April: Wir haben von Mai bis Oktober geöffnet</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="12" x2="18" y2="12"></line></svg><span data-i18n="index.fit.no3">Aufenthalte von Oktober bis Mai: Wir haben von Juni bis September geöffnet</span></li>
           </ul>
         </div>
       </div>
@@ -1282,7 +1283,7 @@
         </details>
         <details class="faq-item">
           <summary><span class="faq-q" data-i18n="index.faq.q7">Wann ist das Apartment verfügbar?</span><svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary>
-          <div class="faq-a"><p data-i18n="index.faq.a7">Von Mai bis Oktober. Der Mindestaufenthalt beträgt 3 Nächte, Check-in ist von 14:00 bis 20:00 Uhr, Check-out bis 10:00 Uhr.</p></div>
+          <div class="faq-a"><p data-i18n="index.faq.a7">Von Juni bis September. Der Mindestaufenthalt beträgt 3 Nächte, Check-in ist von 14:00 bis 20:00 Uhr, Check-out bis 10:00 Uhr.</p></div>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q" data-i18n="index.faq.q8">Wie komme ich nach Korčula?</span><svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></summary>
@@ -1421,7 +1422,26 @@
     </div>
   </footer>
 
-<!-- Sticky booking bar (mobile). Shown by js/main.js once the visitor has
+<!-- Date picker behind the hero's date fields. The calendar scripts load the
+       first time it opens: each load reads JSONBin, whose free plan is limited. -->
+  <dialog id="dates-dialog" class="dates-dialog" aria-labelledby="dates-heading" data-lazy-js="/js/availability.js?v=21c45176 /js/calendar.js?v=0da4888e">
+    <div class="dates-head">
+      <h2 id="dates-heading" data-i18n="contact.step1">Wählen Sie Ihre Termine im Kalender</h2>
+      <button type="button" class="dates-close" aria-label="Schließen" data-i18n-aria="index.dates.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+      </button>
+    </div>
+    <div id="calendar-container" class="calendar-container"></div>
+    <div id="calendar-error" class="calendar-error" role="alert"></div>
+    <div class="date-total" id="sel-total" aria-live="polite" hidden="">
+      <span class="date-total-label" data-i18n="contact.cal.total">Geschätzter Gesamtpreis</span>
+      <strong class="date-total-value" id="sel-total-value"></strong>
+      <span class="date-total-note" id="sel-total-note"></span>
+    </div>
+    <a href="/de/contact.html" class="btn btn-accent dates-go" data-i18n="index.dates.go" hidden="">Weiter zur Anfrage</a>
+  </dialog>
+
+  <!-- Sticky booking bar (mobile). Shown by js/main.js once the visitor has
        scrolled past the first screen; hidden again over the footer. -->
   <div class="sticky-book" data-sticky="">
     <p class="sticky-book-price"><span data-i18n="index.hero.price.from">ab</span> <strong data-price-from="">€75</strong> <span data-i18n="index.hero.price.unit">/ Nacht</span></p>
@@ -1433,8 +1453,9 @@
   <a href="https://wa.me/385993805141?text=Hallo%20Anamarija%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Eva%20Apartman.%20Sind%20diese%20Daten%20frei%3A%20" class="wa-float" data-sticky="" data-i18n-wa="whatsapp.msg" aria-label="Schreiben Sie uns auf WhatsApp" data-i18n-aria="whatsapp.aria" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg></a>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-  <script src="/js/main.js?v=d1a1cab3"></script>
-  <script src="/js/translations.js?v=f562dd50"></script>
+  <script src="/js/main.js?v=d8c80408"></script>
+  <script src="/js/track.js?v=912e7201"></script>
+  <script src="/js/translations.js?v=f8f3d414"></script>
   <script src="/js/i18n.js?v=b7ed58d3"></script>
 
 </body></html>

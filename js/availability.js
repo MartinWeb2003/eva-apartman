@@ -30,6 +30,10 @@ const Availability = (() => {
   // ── Paste your JSONBin Bin ID here after setup ───────────────────────────
   const JSONBIN_BIN_ID = '69bd6aa7c3097a1dd542e037';
 
+  // Shortest stay a guest can pick. The same number is in the site's text
+  // (contact.min.val and index.faq.a7 in js/translations*.js).
+  const MIN_NIGHTS = 3;
+
   // ─── DEFAULT SCHEDULE ────────────────────────────────────────────────────────
   // These values are used when JSONBin is not configured or unreachable.
 
@@ -231,5 +235,5 @@ const Availability = (() => {
     return { nights, priced, total: Math.round(total * 100) / 100, complete: priced === nights };
   }
 
-  return { ready, getStatus, isRangeValid, firstInvalidInRange, parseDate, isStartable, isEndable, getPrice, quote };
+  return { MIN_NIGHTS, ready, getStatus, isRangeValid, firstInvalidInRange, parseDate, isStartable, isEndable, getPrice, quote };
 })();

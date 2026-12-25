@@ -263,6 +263,9 @@ assert(/HttpOnly; Secure; SameSite=Strict/.test(fn) && /timingSafeEqual/.test(fn
 const pricesFn = path.join(ROOT, 'netlify/functions/prices.mjs');
 assert(fs.existsSync(pricesFn) && !/X-Master-Key/.test(fs.readFileSync(pricesFn, 'utf8')),
   'prices — public /api/prices present and uses no write key');
+const eventFn = path.join(ROOT, 'netlify/functions/event.mjs');
+assert(fs.existsSync(eventFn) && /isValid\(body\)/.test(fs.readFileSync(eventFn, 'utf8')),
+  'stats — /api/event present and only accepts known values');
 const toml = fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8');
 assert(/for = "\/admin\/\*"[\s\S]*?noindex[\s\S]*?Content-Security-Policy/.test(toml), 'admin — noindex + CSP headers configured');
 

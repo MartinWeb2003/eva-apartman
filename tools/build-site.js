@@ -207,6 +207,10 @@ function fingerprintAssets($) {
     const hash = assetHash(val);
     if (hash) $(el).attr(attr, `${val}?v=${hash}`);
   });
+  // Scripts js/main.js loads on demand (the homepage date picker).
+  $('[data-lazy-js]').each((_, el) => {
+    $(el).attr('data-lazy-js', $(el).attr('data-lazy-js').split(' ').map(f => `${f}?v=${assetHash(f)}`).join(' '));
+  });
 }
 
 function rewriteInternalLinks($, lang) {

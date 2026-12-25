@@ -291,3 +291,11 @@ dialog h2 { margin-bottom: 1rem; }
   .spinner { animation-duration: 2s; }
   .toast { transition: none; }
 }
+
+/* --- Statistics --- */
+#stats-days { font: inherit; font-size: 0.9rem; min-height: 40px; padding: 0.3rem 0.6rem; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); color: inherit; }
+.stats-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.stats-table th, .stats-table td { padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--line); text-align: right; font-weight: 400; }
+.stats-table th:first-child { text-align: left; }
+.stats-table thead th { font-size: 0.8rem; color: var(--ink-soft); vertical-align: bottom; }
+.stats-table thead th:first-child, .stats-table .total > * { font-weight: 700; color: var(--ink); }

@@ -54,6 +54,13 @@ globalThis.fetch = async (url, opts = {}) => {
   return realFetch(url, opts);
 };
 
+/* In-memory stand-in for Netlify Blobs (visit counts). */
+const statKeys = [];
+globalThis.__evaStatsStore = {
+  set: async key => { statKeys.push(key); },
+  list: async ({ prefix }) => ({ blobs: statKeys.filter(k => k.startsWith(prefix)).map(key => ({ key })) })
+};
+
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
@@ -72,11 +79,13 @@ const TYPES = {
   const fnUrl = name => pathToFileURL(path.join(ROOT, 'netlify/functions', name)).href;
   const { default: adminHandler } = await import(fnUrl('admin.mjs'));
   const { default: pricesHandler } = await import(fnUrl('prices.mjs'));
+  const { default: eventHandler } = await import(fnUrl('event.mjs'));
 
   http.createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     const handler = url.pathname.startsWith('/api/admin/') ? adminHandler
-      : url.pathname === '/api/prices' ? pricesHandler : null;
+      : url.pathname === '/api/prices' ? pricesHandler
+      : url.pathname === '/api/event' ? eventHandler : null;
 
     if (handler) {
       const chunks = [];

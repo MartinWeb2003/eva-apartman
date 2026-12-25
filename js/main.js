@@ -141,6 +141,42 @@ document.addEventListener('DOMContentLoaded', () => {
       .catch(() => {});
   }
 
+  // ── Homepage date picker ────────────────────────────────────────
+  // The hero's date fields open a dialog with the booking calendar. Its
+  // scripts load on first use; the chosen dates travel to the enquiry page
+  // in the link (contact.html?in=…&out=…).
+  const datesDialog = document.getElementById('dates-dialog');
+  if (datesDialog && datesDialog.showModal) {
+    let requested = false;
+    const loadCalendar = () => {
+      if (requested) return;
+      requested = true;
+      datesDialog.dataset.lazyJs.split(' ').forEach(src => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = false; // keep the order: calendar.js needs availability.js
+        document.body.appendChild(s);
+      });
+    };
+    document.querySelectorAll('[data-open-dates]').forEach(btn => btn.addEventListener('click', () => {
+      loadCalendar();
+      datesDialog.showModal();
+    }));
+    datesDialog.querySelector('.dates-close').addEventListener('click', () => datesDialog.close());
+    datesDialog.addEventListener('click', e => { if (e.target === datesDialog) datesDialog.close(); });
+
+    const go = datesDialog.querySelector('.dates-go');
+    // Netlify may serve the page as /contact, so match with or without .html.
+    const enquiryLinks = [...document.querySelectorAll('a[href]')]
+      .filter(a => a.origin === location.origin && /\/contact(\.html)?$/.test(a.pathname));
+    document.addEventListener('eva:dates', e => {
+      const { start, end } = e.detail;
+      const ready = !!(start && end);
+      enquiryLinks.forEach(a => { a.search = ready ? `?in=${start}&out=${end}` : ''; });
+      go.hidden = !ready;
+    });
+  }
+
   // ── Sticky booking bar + WhatsApp button ────────────────────────
   // Appear once the visitor has scrolled past the first screen (the hero
   // already carries the booking bar), and step aside over the footer so

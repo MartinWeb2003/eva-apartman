@@ -112,6 +112,19 @@
       </div>
     </section>
 
+    <section class="card" aria-labelledby="stats-heading">
+      <div class="section-head row">
+        <h2 id="stats-heading" data-t="stats.title">Statistika</h2>
+        <select id="stats-days" data-t-aria="stats.period" aria-label="Razdoblje">
+          <option value="30" data-t="stats.30">Zadnjih 30 dana</option>
+          <option value="90" data-t="stats.90">Zadnjih 90 dana</option>
+          <option value="365" data-t="stats.365">Zadnjih godinu dana</option>
+        </select>
+      </div>
+      <p class="muted small" data-t="stats.text">Anonimni brojevi, bez kolačića. Vaši posjeti s ovog uređaja se ne broje.</p>
+      <div id="stats-body" aria-live="polite"></div>
+    </section>
+
     <p class="muted small center-text" id="session-note"></p>
   </main>
 

@@ -63,8 +63,8 @@ others, each with its own `<title>`, `<meta description>` and a reciprocal
 place. Adding a language means adding it to `LANGS` in `tools/build-site.js`,
 `js/i18n.js` and `js/translations.js`.
 
-**The review rating appears twice** — in the badge on the homepage and in the
-JSON-LD — and Google requires them to agree. Both are driven by `RATING` and
+**The review rating appears three times** — in the homepage hero, in the reviews
+section and in the JSON-LD — and Google requires them to agree. Both are driven by `RATING` and
 `REVIEW_COUNT` in `tools/structured-data.js`; `npm run check` fails if they
 drift apart. Keep them matching the real Google Business Profile.
 
@@ -72,6 +72,10 @@ drift apart. Keep them matching the real Google Business Profile.
 appends a content hash (`style.css?v=1a2b3c4d`). If you ever hand-edit a page to
 drop the `?v=`, that file becomes uncacheable-in-practice for returning
 visitors.
+
+**The season and minimum stay are in two places.** The calendar uses the season
+set in `/admin` and `MIN_NIGHTS` in `js/availability.js`; the text ("June –
+September", "3 nights") is in `js/translations*.js`. Change both together.
 
 ## Admin panel
 
@@ -87,6 +91,13 @@ includes the same estimate. Every "from €75" on the site is replaced at load
 time by the lowest upcoming price, via `/api/prices`
 (`netlify/functions/prices.mjs`, CDN-cached for 10 minutes); if that can't be
 reached the €75 built into the page stays.
+
+**Statistics.** `js/track.js` counts visits, picked dates, sent enquiries and
+WhatsApp clicks by language and by where the visitor came from (add
+`?utm_source=facebook` to a link to label it). Each is counted once per browser
+tab, with no cookies and no personal data. `netlify/functions/event.mjs` stores
+them in Netlify Blobs, which needs no setup, and `/admin` shows the totals. A
+device that has signed in to `/admin` is no longer counted.
 
 **How it's protected.** The page holds nothing secret. Every read and write
 goes to `netlify/functions/admin.mjs`, which checks the password on the server

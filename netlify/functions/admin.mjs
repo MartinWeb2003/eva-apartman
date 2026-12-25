@@ -1,5 +1,5 @@
 /**
- * Eva Apartman — admin API (Netlify Function, no dependencies)
+ * Eva Apartman — admin API (Netlify Function)
  * ---------------------------------------------------------------------------
  * Everything the /admin page can do goes through here, and every request is
  * checked on the server:
@@ -8,6 +8,7 @@
  *   POST /api/admin/logout                           → clears it
  *   GET  /api/admin/data                             → { seasons, booked, prices }
  *   POST /api/admin/data     { op, ... }             → applies one change, returns new data
+ *   GET  /api/admin/stats?days=30                    → anonymous counts (see js/track.js)
  *
  * Secrets live only in Netlify environment variables, never in the browser:
  *
@@ -30,6 +31,7 @@
  */
 import crypto from 'node:crypto';
 import { promisify } from 'node:util';
+import { summary } from '../lib/stats-store.mjs';
 
 export const config = { path: '/api/admin/*' };
 
@@ -359,6 +361,13 @@ export default async function handler(req) {
       const { data, result } = apply(await loadData(), body);
       await saveData(data);
       return json(200, { ...data, result });
+    }
+
+    if (route === 'stats' && req.method === 'GET') {
+      requireSession(req);
+      const days = Number(new URL(req.url).searchParams.get('days'));
+      if (![30, 90, 365].includes(days)) throw new ApiError(400, 'bad_request');
+      return json(200, { days, rows: await summary(days) });
     }
 
     throw new ApiError(404, 'not_found');

@@ -64,7 +64,7 @@ function setFieldState(field, isValid, message = '') {
   if (!group) return;
   group.classList.toggle('has-error', !isValid);
   field.classList.toggle('error', !isValid);
-  field.classList.toggle('success', isValid);
+  field.classList.toggle('success', isValid && !!field.value.trim());
   const errEl = group.querySelector('.form-error-msg');
   if (errEl) errEl.textContent = message;
 }
@@ -81,14 +81,14 @@ function validateName(value, label) {
 }
 
 function validateEmail(value) {
-  if (!value.trim()) return null; // optional
+  if (!value.trim()) return null; // fine if there's a phone number, see validateField
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()))
     return tr('form.err.email', 'Please enter a valid email address.');
   return null;
 }
 
 function validatePhone(value) {
-  if (!value.trim()) return tr('form.err.phone.req', 'Phone number is required.');
+  if (!value.trim()) return null; // fine if there's an email, see validateField
   const stripped = value.replace(/[\s\-().+]/g, '');
   if (!/^\d{7,15}$/.test(stripped))
     return tr('form.err.phone', 'Please enter a valid phone number (min. 7 digits).');
@@ -110,25 +110,61 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form) return;
 
   // Live validation: validate on blur, re-validate on input once an error is showing
-  ['first-name', 'last-name', 'email', 'phone', 'guests'].forEach(id => {
+  ['full-name', 'phone', 'email', 'guests'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener('blur',  () => validateField(el));
     el.addEventListener('input', () => { if (el.classList.contains('error')) validateField(el); });
   });
 
+  let submitting = false;   // the phone-or-email rule only applies on submit
+
   function validateField(el) {
     let error = null;
     switch (el.id) {
-      case 'first-name': error = validateName(el.value, fieldLabel('first-name', 'First name')); break;
-      case 'last-name':  error = validateName(el.value, fieldLabel('last-name', 'Last name'));   break;
+      case 'full-name':  error = validateName(el.value, fieldLabel('full-name', 'Your name')); break;
       case 'email':      error = validateEmail(el.value);              break;
-      case 'phone':      error = validatePhone(el.value);              break;
+      case 'phone':
+        error = validatePhone(el.value);
+        // One way to reach the guest is enough; if both are empty, say so here.
+        if (!error && submitting && !el.value.trim() && !document.getElementById('email').value.trim())
+          error = tr('form.err.reach', 'Please leave a phone number or an email address so we can reply.');
+        break;
       case 'guests':     error = validateGuests(el.value);             break;
     }
     setFieldState(el, !error, error || '');
     return !error;
   }
+
+  // An email typed after "leave a phone or an email" clears that message.
+  document.getElementById('email').addEventListener('input', () => {
+    const phone = document.getElementById('phone');
+    if (phone.classList.contains('error')) validateField(phone);
+  });
+
+  // WhatsApp links carry the chosen dates, guests and total.
+  const waDates = document.getElementById('wa-dates');
+  const guestsEl = document.getElementById('guests');
+  const waLinks = document.querySelectorAll('[data-i18n-wa]');
+  const waPlain = new Map([...waLinks].map(a => [a, a.href]));
+
+  function updateWhatsApp() {
+    const stay = Calendar.describeStay();
+    waDates.hidden = !stay;
+    let text = '';
+    if (stay) {
+      const guests = guestsEl.value ? `, ${guestsEl.selectedOptions[0].textContent.trim()}` : '';
+      const total = Calendar.estimate();
+      text = tr('whatsapp.msg', "Hi Anamarija, I'm interested in Eva Apartman. Are these dates available: ") + stay + guests +
+        (total ? `. ${tr('contact.cal.total', 'Estimated total')}: ${total}` : '');
+    }
+    waLinks.forEach(a => {
+      const plain = waPlain.get(a);
+      a.href = text ? `${plain.split('?')[0]}?text=${encodeURIComponent(text)}` : plain;
+    });
+  }
+  document.addEventListener('eva:dates', updateWhatsApp);
+  guestsEl.addEventListener('change', updateWhatsApp);
 
   // Submit
   form.addEventListener('submit', async (e) => {
@@ -136,10 +172,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Validate all fields
     let allValid = true;
-    ['first-name', 'last-name', 'email', 'phone', 'guests'].forEach(id => {
+    submitting = true;
+    ['full-name', 'phone', 'email', 'guests'].forEach(id => {
       const el = document.getElementById(id);
       if (el && !validateField(el)) allValid = false;
     });
+
+    submitting = false;
 
     // Validate date selection
     const calError  = document.getElementById('calendar-error');
@@ -165,8 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Gather values
-    const firstName = document.getElementById('first-name').value.trim();
-    const lastName  = document.getElementById('last-name').value.trim();
+    const name      = document.getElementById('full-name').value.trim();
     const email     = document.getElementById('email').value.trim();
     const phone     = document.getElementById('phone').value.trim();
     const guests    = document.getElementById('guests').value;
@@ -206,12 +244,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const payload = {
         access_key:    WEB3FORMS_KEY,
-        subject:       `Booking enquiry, ${firstName} ${lastName} · ${formatDateReadable(startDate)} → ${formatDateReadable(endDate)}`,
+        subject:       `Booking enquiry, ${name} · ${formatDateReadable(startDate)} → ${formatDateReadable(endDate)}`,
         from_name:     'Eva Apartman Website',
         to:            'info@visit-eva-orebic.com',
-        name:          `${firstName} ${lastName}`,
+        name:          name,
         email:         email || 'not provided',
-        phone:         phone,
+        phone:         phone || 'not provided',
         guests:        guests,
         check_in:      formatDateReadable(startDate),
         check_out:     formatDateReadable(endDate),
@@ -238,7 +276,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // ── Success ──
       form.style.display = 'none';
       successCard.classList.add('show');
+      successCard.scrollIntoView({ block: 'center' });
       Calendar.reset();
+      document.dispatchEvent(new CustomEvent('eva:inquiry'));
 
     } catch (err) {
       console.error('Form submission error:', err);

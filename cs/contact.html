@@ -36,11 +36,12 @@
   <meta name="twitter:image" content="https://www.visit-eva-orebic.com/images/terrace/terrace1.jpeg">
   <meta name="twitter:image:alt" content="Soukromá terasa apartmánu Eva v Kućište">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://api.jsonbin.io" crossorigin="">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap">
 
-  <link rel="stylesheet" href="/css/style.css?v=d198bdc1">
+  <link rel="stylesheet" href="/css/style.css?v=13ea1f58">
   <link rel="icon" type="image/png" href="/images/Ap_Eva_logo_800x800px-transparent.png">
   <link rel="apple-touch-icon" href="/images/Ap_Eva_logo_800x800px-transparent.png">
   <meta name="theme-color" content="#0e3a4a">
@@ -139,10 +140,7 @@
   <!-- ══════════════════════════════════════════════════════
        PAGE HEADER
   ══════════════════════════════════════════════════════ -->
-  <header class="page-header" role="banner">
-    <div class="page-header-media">
-      <picture><source type="image/webp" srcset="/images/opt/terrace/terrace5-240.webp 240w, /images/opt/terrace/terrace5-480.webp 480w, /images/opt/terrace/terrace5-960.webp 960w, /images/opt/terrace/terrace5-1440.webp 1440w" sizes="100vw"><img src="/images/opt/terrace/terrace5-960.jpg" alt="Outdoor dining table set under flowering bougainvillea" width="2000" height="1500" decoding="async" loading="eager" fetchpriority="high"></picture>
-    </div>
+  <header class="page-header page-header--compact" role="banner">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/cs/" data-i18n="footer.home">Domů</a>
@@ -150,19 +148,167 @@
         <span aria-current="page" data-i18n="contact.breadcrumb">Rezervujte pobyt</span>
       </nav>
       <h1 data-i18n="contact.header.h1">Zajistěte si termín na pobřeží Pelješace</h1>
-      <p data-i18n="contact.header.p">Vyberte požadovaný termín dovolené na Pelješaci. Níže vyplňte své údaje a vaši rezervaci potvrdíme do 24 hodin.</p>
     </div>
   </header>
 
   <!-- ══════════════════════════════════════════════════════
        CONTACT / BOOKING SECTION
   ══════════════════════════════════════════════════════ -->
-  <section class="section" aria-labelledby="booking-heading">
+  <section class="section booking-section" aria-labelledby="booking-heading">
     <div class="container">
       <div class="contact-wrapper">
 
-        <!-- ─── LEFT: Info panel ───────────────────────────── -->
+        <!-- ─── Form card: calendar first, then details ───────────────────────────── -->
+        <div class="contact-form-card">
+          <!-- Form -->
+          <form id="contact-form" novalidate="" aria-label="Booking enquiry form">
+
+            <div class="booking-grid">
+            <!-- ── Calendar ─────────────────────────────────── -->
+            <div class="form-group calendar-section">
+              <h2 data-i18n="contact.step1">Vyberte termín v kalendáři</h2>
+
+              <!-- Calendar widget -->
+              <div id="calendar-container" class="calendar-container" aria-label="Date availability calendar" role="application"></div>
+
+              <!-- Calendar error message -->
+              <div id="calendar-error" class="calendar-error" role="alert" aria-live="assertive"></div>
+
+              <!-- Selected date display -->
+              <div class="date-selection-display" aria-live="polite" aria-label="Selected dates">
+                <div class="date-sel-item">
+                  <div class="date-sel-label" data-i18n="contact.cal.checkin">Příjezd</div>
+                  <div id="sel-start-date" class="date-sel-value empty" data-i18n="contact.cal.nosel">Nevybráno</div>
+                </div>
+                <div class="date-sel-separator" aria-hidden="true">→</div>
+                <div class="date-sel-item">
+                  <div class="date-sel-label" data-i18n="contact.cal.checkout">Odjezd</div>
+                  <div id="sel-end-date" class="date-sel-value empty" data-i18n="contact.cal.nosel">Nevybráno</div>
+                </div>
+              </div>
+
+              <!-- Estimated total from the prices set in /admin; filled by js/calendar.js. -->
+              <div class="date-total" id="sel-total" aria-live="polite" hidden="">
+                <span class="date-total-label" data-i18n="contact.cal.total">Odhadovaná cena</span>
+                <strong class="date-total-value" id="sel-total-value"></strong>
+                <span class="date-total-note" id="sel-total-note"></span>
+              </div>
+
+              <!-- Shown once both dates are picked; js/contact.js writes them into the message. -->
+              <a href="https://wa.me/385993805141?text=Dobr%C3%BD%20den%2C%20Anamarijo%2C%20m%C3%A1m%20z%C3%A1jem%20o%20Eva%20Apartman.%20Jsou%20tyto%20term%C3%ADny%20voln%C3%A9%3A%20" id="wa-dates" class="btn btn-outline btn-wa wa-dates" data-i18n-wa="whatsapp.msg" target="_blank" rel="noopener" hidden=""><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg><span data-i18n="contact.cal.wa">Poslat tento termín přes WhatsApp</span></a>
+
+              <!-- Legend -->
+              <div class="calendar-legend" role="list" aria-label="Calendar colour key">
+                <div class="legend-item" role="listitem">
+                  <span class="legend-dot available" aria-hidden="true"></span>
+                  <span data-i18n="contact.leg.avail">Volno</span>
+                </div>
+                <div class="legend-item" role="listitem">
+                  <span class="legend-dot booked" aria-hidden="true"></span>
+                  <span data-i18n="contact.leg.booked">Obsazeno</span>
+                </div>
+                <div class="legend-item" role="listitem">
+                  <span class="legend-dot checkout" aria-hidden="true"></span>
+                  <span data-i18n="contact.leg.checkout">Odjezd hosta (můžete přijet)</span>
+                </div>
+                <div class="legend-item" role="listitem">
+                  <span class="legend-dot checkin" aria-hidden="true"></span>
+                  <span data-i18n="contact.leg.checkin">Příjezd hosta (můžete odjet)</span>
+                </div>
+                <div class="legend-item" role="listitem">
+                  <span class="legend-dot offseason" aria-hidden="true"></span>
+                  <span data-i18n="contact.leg.off">Mimo sezónu (zavřeno)</span>
+                </div>
+              </div>
+
+              <p class="calendar-instructions" data-i18n-html="contact.cal.instr">Klikněte na <strong style="color:var(--cal-available);">zelené datum</strong> pro příjezd a pak na další zelené datum pro odjezd. Obě data musí být zelená a mezi nimi nesmí být obsazené dny ani dny mimo sezónu.</p>
+            </div>
+
+            <div class="booking-details">
+              <h2 id="booking-heading" data-i18n="contact.form.h2">Odeslat poptávku</h2>
+              <p class="form-intro" data-i18n="contact.header.p">Vyberte požadovaný termín dovolené na Pelješaci. Níže vyplňte své údaje a vaši rezervaci potvrdíme do 24 hodin.</p>
+              <p class="form-required" data-i18n-html="contact.form.req">Všechna pole označená <span style="color:var(--color-accent);">*</span> jsou povinná.</p>
+
+            <!-- Name -->
+            <div class="form-group">
+              <label for="full-name">
+                <span data-i18n="contact.name.lbl">Jméno a příjmení</span> <span class="required" aria-label="required">*</span>
+              </label>
+              <input type="text" id="full-name" name="name" class="form-control" placeholder="např. Jana Nováková" data-i18n-placeholder="contact.name.ph" autocomplete="name" required="" aria-required="true" aria-describedby="full-name-error">
+              <div class="form-error-msg" id="full-name-error" role="alert"></div>
+            </div>
+
+            <!-- Phone or email: at least one, checked in js/contact.js -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone"><span data-i18n="contact.phone.fld">Telefon / WhatsApp</span></label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="např. +420 601 123 456" data-i18n-placeholder="contact.phone.ph" autocomplete="tel" aria-describedby="reach-hint phone-error">
+                <div class="form-error-msg" id="phone-error" role="alert"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="email"><span data-i18n="contact.email.fld">E-mailová adresa</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="např. jana.novakova@email.cz" data-i18n-placeholder="contact.email.ph" autocomplete="email" aria-describedby="reach-hint email-error">
+                <div class="form-error-msg" id="email-error" role="alert"></div>
+              </div>
+            </div>
+            <p class="reach-hint" id="reach-hint" data-i18n="contact.reach.hint">Nechte nám telefon nebo e-mail, stačí jedno.</p>
+
+            <!-- Number of guests -->
+            <div class="form-group">
+              <label for="guests">
+                <span data-i18n="contact.guests.lbl">Počet hostů</span> <span class="required" aria-label="required">*</span>
+              </label>
+              <select id="guests" name="guests" class="form-control" required="" aria-required="true" aria-describedby="guests-error">
+                <option value="" data-i18n="contact.guests.def">Vyberte počet hostů</option>
+                <option value="1" data-i18n="contact.guests.1">1 host</option>
+                <option value="2" data-i18n="contact.guests.2">2 hosté</option>
+                <option value="3" data-i18n="contact.guests.3">3 hosté</option>
+                <option value="4" data-i18n="contact.guests.4">4 hosté</option>
+                <option value="5" data-i18n="contact.guests.5">5 hostů</option>
+              </select>
+              <div class="form-error-msg" id="guests-error" role="alert"></div>
+            </div>
+
+            <!-- Optional message -->
+            <div class="form-group">
+              <label for="message" data-i18n="contact.msg.lbl">Další zpráva nebo dotazy</label>
+              <textarea id="message" name="message" class="form-control" placeholder="Zvláštní přání, dotazy nebo informace, které nám chcete sdělit…" data-i18n-placeholder="contact.msg.ph" rows="4" aria-label="Optional message"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit">
+              <button type="submit" class="btn btn-primary btn-submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span data-i18n="contact.submit.btn">Odeslat poptávku</span>
+              </button>
+              <p class="form-nopay" data-i18n="contact.nopay">K odeslání poptávky není potřeba platba. Nejdříve potvrdíme váš termín.</p>
+              <p class="form-note" data-i18n="contact.submit.note">Odpovíme do 24 hodin. Vaše údaje použijeme jen ke zpracování poptávky.</p>
+            </div>
+            </div>
+            </div>
+
+          </form>
+
+          <!-- Success state (hidden until form submitted) -->
+          <div id="form-success" class="form-success" role="status" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="contact.success.h3">Poptávka odeslána!</h3>
+            <p data-i18n-html="contact.success.p">Děkujeme za váš zájem o Eva Apartman.<br>Do 24 hodin se vám ozveme a rezervaci potvrdíme.</p>
+            <a href="/cs/" class="btn btn-outline" data-i18n="contact.success.btn">Zpět na úvod</a>
+          </div>
+        </div>
+
+        <!-- ─── Info panel (below the form) ───────────────────────────── -->
         <aside class="contact-info-panel" aria-label="Contact information">
+          <div class="panel-col">
           <h3 data-i18n="contact.panel.h3">Kontaktujte nás</h3>
           <p data-i18n="contact.panel.p">Máte před rezervací dotazy? Rádi pomůžeme.</p>
 
@@ -209,7 +355,9 @@
             <a href="https://wa.me/385993805141?text=Dobr%C3%BD%20den%2C%20Anamarijo%2C%20m%C3%A1m%20z%C3%A1jem%20o%20Eva%20Apartman.%20Jsou%20tyto%20term%C3%ADny%20voln%C3%A9%3A%20" class="btn btn-secondary btn-wa" data-i18n-wa="whatsapp.msg" target="_blank" rel="noopener"><svg class="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg><span data-i18n="whatsapp.btn">Napsat na WhatsApp</span></a>
           </div>
 
-          <hr class="panel-rule">
+          </div>
+
+          <div class="panel-col">
 
           <h4 class="panel-subhead" data-i18n="contact.how.h4">Jak rezervace probíhá</h4>
           <ol class="panel-steps">
@@ -219,10 +367,12 @@
             <li data-i18n="contact.step4">Domluvíme platbu a podrobnosti příjezdu</li>
           </ol>
 
-          <hr class="panel-rule">
+          </div>
+
+          <div class="panel-col">
 
           <div class="panel-terms">
-            <strong data-i18n="contact.season.lbl">Sezóna:</strong> <span data-i18n="contact.season.val">květen – říjen</span><br>
+            <strong data-i18n="contact.season.lbl">Sezóna:</strong> <span data-i18n="contact.season.val">červen – září</span><br>
             <strong data-i18n="contact.min.lbl">Min. pobyt:</strong> <span data-i18n="contact.min.val">3 noci</span><br>
             <strong data-i18n="contact.checkin.lbl">Příjezd:</strong> <span data-i18n="contact.checkin.val">14:00 – 20:00</span><br>
             <strong data-i18n="contact.checkout.lbl">Odjezd:</strong> <span data-i18n="contact.checkout.val">do 10:00</span>
@@ -234,161 +384,8 @@
             <p class="panel-rating"><span class="score-stars" aria-hidden="true">★★★★★</span> <strong>4.9</strong> <span data-i18n="index.reviews.count" data-n="27">Na základě 27 hodnocení na Googlu</span></p>
             <p data-i18n="contact.direct">Přímá rezervace je vždy levnější než na Booking.com nebo Airbnb.</p>
           </div>
-        </aside>
-
-        <!-- ─── RIGHT: Form card ───────────────────────────── -->
-        <div class="contact-form-card">
-          <h2 id="booking-heading" data-i18n="contact.form.h2">Odeslat poptávku</h2>
-          <p class="form-intro" data-i18n-html="contact.form.req">Všechna pole označená <span style="color:var(--color-accent);">*</span> jsou povinná.</p>
-
-          <!-- Form -->
-          <form id="contact-form" novalidate="" aria-label="Booking enquiry form">
-
-            <!-- Name row -->
-            <div class="form-row">
-              <div class="form-group">
-                <label for="first-name">
-                  <span data-i18n="contact.fname.lbl">Jméno</span> <span class="required" aria-label="required">*</span>
-                </label>
-                <input type="text" id="first-name" name="first-name" class="form-control" placeholder="např. Jana" data-i18n-placeholder="contact.fname.ph" autocomplete="given-name" required="" aria-required="true" aria-describedby="first-name-error">
-                <div class="form-error-msg" id="first-name-error" role="alert"></div>
-              </div>
-
-              <div class="form-group">
-                <label for="last-name">
-                  <span data-i18n="contact.lname.lbl">Příjmení</span> <span class="required" aria-label="required">*</span>
-                </label>
-                <input type="text" id="last-name" name="last-name" class="form-control" placeholder="např. Nováková" data-i18n-placeholder="contact.lname.ph" autocomplete="family-name" required="" aria-required="true" aria-describedby="last-name-error">
-                <div class="form-error-msg" id="last-name-error" role="alert"></div>
-              </div>
-            </div>
-
-            <!-- Email -->
-            <div class="form-group">
-              <label for="email">
-                <span data-i18n="contact.email.fld">E-mailová adresa</span>
-                <span class="label-hint" data-i18n="contact.email.opt">(nepovinné, pro naši odpověď)</span>
-              </label>
-              <input type="email" id="email" name="email" class="form-control" placeholder="např. jana.novakova@email.cz" data-i18n-placeholder="contact.email.ph" autocomplete="email" aria-describedby="email-error">
-              <div class="form-error-msg" id="email-error" role="alert"></div>
-            </div>
-
-            <!-- Phone -->
-            <div class="form-group">
-              <label for="phone">
-                <span data-i18n="contact.phone.fld">Telefon / WhatsApp</span> <span class="required" aria-label="required">*</span>
-              </label>
-              <input type="tel" id="phone" name="phone" class="form-control" placeholder="např. +420 601 123 456" data-i18n-placeholder="contact.phone.ph" autocomplete="tel" required="" aria-required="true" aria-describedby="phone-error">
-              <div class="form-error-msg" id="phone-error" role="alert"></div>
-            </div>
-
-            <!-- Number of guests -->
-            <div class="form-group">
-              <label for="guests">
-                <span data-i18n="contact.guests.lbl">Počet hostů</span> <span class="required" aria-label="required">*</span>
-              </label>
-              <select id="guests" name="guests" class="form-control" required="" aria-required="true" aria-describedby="guests-error">
-                <option value="" data-i18n="contact.guests.def">Vyberte počet hostů</option>
-                <option value="1" data-i18n="contact.guests.1">1 host</option>
-                <option value="2" data-i18n="contact.guests.2">2 hosté</option>
-                <option value="3" data-i18n="contact.guests.3">3 hosté</option>
-                <option value="4" data-i18n="contact.guests.4">4 hosté</option>
-                <option value="5" data-i18n="contact.guests.5">5 hostů</option>
-              </select>
-              <div class="form-error-msg" id="guests-error" role="alert"></div>
-            </div>
-
-            <!-- ── Calendar ─────────────────────────────────── -->
-            <div class="form-group calendar-section">
-              <label>
-                <span data-i18n="contact.dates.lbl">Termín pobytu</span> <span class="required" aria-label="required">*</span>
-              </label>
-              <p class="calendar-instructions" data-i18n-html="contact.cal.instr">Klikněte na <strong style="color:var(--cal-available);">zelené datum</strong> pro příjezd a pak na další zelené datum pro odjezd. Obě data musí být zelená a mezi nimi nesmí být obsazené dny ani dny mimo sezónu.</p>
-
-              <!-- Legend -->
-              <div class="calendar-legend" role="list" aria-label="Calendar colour key">
-                <div class="legend-item" role="listitem">
-                  <span class="legend-dot available" aria-hidden="true"></span>
-                  <span data-i18n="contact.leg.avail">Volno</span>
-                </div>
-                <div class="legend-item" role="listitem">
-                  <span class="legend-dot booked" aria-hidden="true"></span>
-                  <span data-i18n="contact.leg.booked">Obsazeno</span>
-                </div>
-                <div class="legend-item" role="listitem">
-                  <span class="legend-dot checkout" aria-hidden="true"></span>
-                  <span data-i18n="contact.leg.checkout">Odjezd hosta (můžete přijet)</span>
-                </div>
-                <div class="legend-item" role="listitem">
-                  <span class="legend-dot checkin" aria-hidden="true"></span>
-                  <span data-i18n="contact.leg.checkin">Příjezd hosta (můžete odjet)</span>
-                </div>
-                <div class="legend-item" role="listitem">
-                  <span class="legend-dot offseason" aria-hidden="true"></span>
-                  <span data-i18n="contact.leg.off">Mimo sezónu (zavřeno)</span>
-                </div>
-              </div>
-
-              <!-- Calendar widget -->
-              <div id="calendar-container" class="calendar-container" aria-label="Date availability calendar" role="application"></div>
-
-              <!-- Calendar error message -->
-              <div id="calendar-error" class="calendar-error" role="alert" aria-live="assertive"></div>
-
-              <!-- Selected date display -->
-              <div class="date-selection-display" aria-live="polite" aria-label="Selected dates">
-                <div class="date-sel-item">
-                  <div class="date-sel-label" data-i18n="contact.cal.checkin">Příjezd</div>
-                  <div id="sel-start-date" class="date-sel-value empty" data-i18n="contact.cal.nosel">Nevybráno</div>
-                </div>
-                <div class="date-sel-separator" aria-hidden="true">→</div>
-                <div class="date-sel-item">
-                  <div class="date-sel-label" data-i18n="contact.cal.checkout">Odjezd</div>
-                  <div id="sel-end-date" class="date-sel-value empty" data-i18n="contact.cal.nosel">Nevybráno</div>
-                </div>
-              </div>
-
-              <!-- Estimated total from the prices set in /admin; filled by js/calendar.js. -->
-              <div class="date-total" id="sel-total" aria-live="polite" hidden="">
-                <span class="date-total-label" data-i18n="contact.cal.total">Odhadovaná cena</span>
-                <strong class="date-total-value" id="sel-total-value"></strong>
-                <span class="date-total-note" id="sel-total-note"></span>
-              </div>
-            </div>
-
-            <!-- Optional message -->
-            <div class="form-group">
-              <label for="message" data-i18n="contact.msg.lbl">Další zpráva nebo dotazy</label>
-              <textarea id="message" name="message" class="form-control" placeholder="Zvláštní přání, dotazy nebo informace, které nám chcete sdělit…" data-i18n-placeholder="contact.msg.ph" rows="4" aria-label="Optional message"></textarea>
-            </div>
-
-            <!-- Submit -->
-            <div class="form-submit">
-              <button type="submit" class="btn btn-primary btn-submit">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;">
-                  <line x1="22" y1="2" x2="11" y2="13"></line>
-                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                </svg>
-                <span data-i18n="contact.submit.btn">Odeslat poptávku</span>
-              </button>
-              <p class="form-nopay" data-i18n="contact.nopay">K odeslání poptávky není potřeba platba. Nejdříve potvrdíme váš termín.</p>
-              <p class="form-note" data-i18n="contact.submit.note">Odpovíme do 24 hodin. Vaše údaje použijeme jen ke zpracování poptávky.</p>
-            </div>
-
-          </form>
-
-          <!-- Success state (hidden until form submitted) -->
-          <div id="form-success" class="form-success" role="status" aria-live="polite">
-            <div class="success-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-            </div>
-            <h3 data-i18n="contact.success.h3">Poptávka odeslána!</h3>
-            <p data-i18n-html="contact.success.p">Děkujeme za váš zájem o Eva Apartman.<br>Do 24 hodin se vám ozveme a rezervaci potvrdíme.</p>
-            <a href="/cs/" class="btn btn-outline" data-i18n="contact.success.btn">Zpět na úvod</a>
           </div>
-        </div>
+        </aside>
 
       </div>
     </div>
@@ -489,12 +486,13 @@
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
   <!-- Site scripts -->
-  <script src="/js/availability.js?v=5446e112"></script>
-  <script src="/js/calendar.js?v=3f48b692"></script>
-  <script src="/js/contact.js?v=0f180240"></script>
-  <script src="/js/main.js?v=d1a1cab3"></script>
-  <script src="/js/translations-cs.js?v=e082371b"></script>
-  <script src="/js/translations.js?v=f562dd50"></script>
+  <script src="/js/availability.js?v=21c45176"></script>
+  <script src="/js/calendar.js?v=0da4888e"></script>
+  <script src="/js/contact.js?v=38e6f627"></script>
+  <script src="/js/main.js?v=d8c80408"></script>
+  <script src="/js/track.js?v=912e7201"></script>
+  <script src="/js/translations-cs.js?v=35344c29"></script>
+  <script src="/js/translations.js?v=f8f3d414"></script>
   <script src="/js/i18n.js?v=b7ed58d3"></script>
 
 </body></html>

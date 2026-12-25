@@ -15,6 +15,9 @@
  *   Calendar.getStartDate()   – returns Date | null
  *   Calendar.getEndDate()     – returns Date | null
  *   Calendar.reset()          – clear selection
+ *   Calendar.describeStay()   – chosen dates and nights as text
+ *   Calendar.estimate()       – estimated total as text
+ * Fires 'eva:dates' on document whenever the selection changes.
  */
 
 const Calendar = (() => {
@@ -94,7 +97,41 @@ const Calendar = (() => {
     container.querySelector('.cal-prev').addEventListener('click', prevMonth);
     container.querySelector('.cal-next').addEventListener('click', nextMonth);
 
+    if (!selectFromUrl()) openOnFirstFreeMonth();
     renderDays();
+  }
+
+  /** Dates picked on the homepage arrive as contact.html?in=…&out=…. */
+  function selectFromUrl() {
+    const q = new URLSearchParams(window.location.search);
+    const iso = /^\d{4}-\d{2}-\d{2}$/;
+    if (!iso.test(q.get('in')) || !iso.test(q.get('out'))) return false;
+    const start = Availability.parseDate(q.get('in'));
+    const end   = Availability.parseDate(q.get('out'));
+    if (!Availability.isRangeValid(start, end) || nightsBetween(start, end) < Availability.MIN_NIGHTS) return false;
+    selectedStart = start;
+    selectedEnd   = end;
+    currentYear   = start.getFullYear();
+    currentMonth  = start.getMonth();
+    updateDisplay();
+    return true;
+  }
+
+  function nightsBetween(start, end) {
+    return Math.round((end - start) / 86400000);
+  }
+
+  /** Off season, this month is all grey: open on the first one with a free day. */
+  function openOnFirstFreeMonth() {
+    const today = new Date();
+    for (let i = 0; i < 550; i++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      if (Availability.isStartable(Availability.getStatus(d))) {
+        currentYear  = d.getFullYear();
+        currentMonth = d.getMonth();
+        return;
+      }
+    }
   }
 
   // ── HTML shell (header + weekday row) ──────────────────────────
@@ -242,6 +279,11 @@ const Calendar = (() => {
       return;
     }
 
+    if (nightsBetween(selectedStart, date) < Availability.MIN_NIGHTS) {
+      showError(tr('cal.err.min', 'The minimum stay is {n} nights. Please pick a later check-out date.', { n: Availability.MIN_NIGHTS }));
+      return;
+    }
+
     selectedEnd = new Date(date);
     updateDisplay();
     renderDays();
@@ -297,7 +339,7 @@ const Calendar = (() => {
       startDisplay.textContent = formatDisplay(selectedStart);
       startDisplay.classList.remove('empty');
     } else {
-      startDisplay.textContent = tr('contact.cal.nosel', 'Not selected');
+      startDisplay.textContent = tr(startDisplay.dataset.i18n || 'contact.cal.nosel', 'Not selected');
       startDisplay.classList.add('empty');
     }
 
@@ -305,11 +347,31 @@ const Calendar = (() => {
       endDisplay.textContent = formatDisplay(selectedEnd);
       endDisplay.classList.remove('empty');
     } else {
-      endDisplay.textContent = tr('contact.cal.nosel', 'Not selected');
+      endDisplay.textContent = tr(endDisplay.dataset.i18n || 'contact.cal.nosel', 'Not selected');
       endDisplay.classList.add('empty');
     }
 
     updateTotal();
+
+    // js/main.js, js/contact.js and js/track.js listen for this.
+    document.dispatchEvent(new CustomEvent('eva:dates', { detail: {
+      start: selectedStart ? formatDate(selectedStart) : null,
+      end:   selectedEnd   ? formatDate(selectedEnd)   : null
+    } }));
+  }
+
+  /** "15 June 2027 – 22 June 2027, 7 nights", or '' until both dates are picked. */
+  function describeStay() {
+    if (!selectedStart || !selectedEnd) return '';
+    const n = nightsBetween(selectedStart, selectedEnd);
+    return `${formatDisplay(selectedStart)} – ${formatDisplay(selectedEnd)}, ${n} ${nightsWord(n)}`;
+  }
+
+  /** Formatted estimated total, or '' when a night has no price. */
+  function estimate() {
+    if (!selectedStart || !selectedEnd) return '';
+    const q = Availability.quote(selectedStart, selectedEnd);
+    return q.complete ? money(q.total) : '';
   }
 
   // ── Estimated total (prices set in /admin) ──────────────────────
@@ -383,15 +445,19 @@ const Calendar = (() => {
   }
 
   // ── Public API ──────────────────────────────────────────────────
-  return { init, reset, getStartDate, getEndDate, _getWeekdayCells, _renderDays: renderDays };
+  return { init, reset, getStartDate, getEndDate, describeStay, estimate, _getWeekdayCells, _renderDays: renderDays };
 })();
 
-document.addEventListener('DOMContentLoaded', async () => {
-  if (document.getElementById('calendar-container')) {
+// On the homepage this file is loaded later, when the date picker first opens.
+{
+  const start = async () => {
+    if (!document.getElementById('calendar-container')) return;
     await Availability.ready;
     Calendar.init();
-  }
-});
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+}
 
 // Re-render when the language changes so month/weekday names update
 document.addEventListener('eva:langchange', () => {
