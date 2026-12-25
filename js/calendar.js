@@ -445,7 +445,7 @@ const Calendar = (() => {
   }
 
   // ── Public API ──────────────────────────────────────────────────
-  return { init, reset, getStartDate, getEndDate, describeStay, estimate, _getWeekdayCells, _renderDays: renderDays };
+  return { init, reset, getStartDate, getEndDate, describeStay, estimate, _getWeekdayCells, _renderDays: renderDays, _updateDisplay: updateDisplay };
 })();
 
 // On the homepage this file is loaded later, when the date picker first opens.
@@ -470,5 +470,8 @@ document.addEventListener('eva:langchange', () => {
     // Rebuild the weekday header row and re-render the days
     wd.innerHTML = Calendar._getWeekdayCells();
     Calendar._renderDays();
+    // i18n.js has just put "Not selected" back into the date boxes. This also
+    // repeats 'eva:dates' for scripts that weren't listening yet.
+    Calendar._updateDisplay();
   }
 });
