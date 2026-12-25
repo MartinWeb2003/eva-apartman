@@ -42,7 +42,7 @@
 
     /* ── Home ────────────────────────────────────────── */
     'index.title':          'Eva Apartman – váš odpočinek u moře na Pelješaci',
-    'index.metadesc':       'Eva Apartman – prázdninový apartmán od 75 € za noc v Kućište na Pelješaci. Wi-Fi, klimatizace, plně vybavená kuchyně, soukromá terasa. Pár kroků od Jadranu. Rezervujte přímo.',
+    'index.metadesc':       'Eva Apartman – prázdninový apartmán od 99 € za noc v Kućište na Pelješaci. Wi-Fi, klimatizace, plně vybavená kuchyně, soukromá terasa. Pár kroků od Jadranu. Rezervujte přímo.',
     'index.ogalt':          'Interiér apartmánu Eva v Kućište na Pelješaci',
     'index.hero.h1':        'Výhled na Korčulu, pláž hned přes silnici',
     'index.hero.subtitle':  'Eva Apartman v Kućište na Pelješaci, nedaleko Orebiće: dvě ložnice, až 5 hostů, soukromá terasa s výhledem na moře a parkování zdarma.',

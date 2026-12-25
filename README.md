@@ -87,10 +87,14 @@ default (EN button top right). Changes show on the public site immediately.
 both included) at a price per night; ranges can't overlap. The booking calendar
 shows each free day's price and, once dates are picked, the estimated total —
 or "price on request" if any night in the stay has no price. The enquiry email
-includes the same estimate. Every "from €75" on the site is replaced at load
+includes the same estimate. Every "from €99" on the site is replaced at load
 time by the lowest upcoming price, via `/api/prices`
 (`netlify/functions/prices.mjs`, CDN-cached for 10 minutes); if that can't be
-reached the €75 built into the page stays.
+reached the €99 built into the page stays.
+
+Google's description and the JSON-LD can't update themselves: when the lowest or
+highest price changes, search for "99" in `src/`, `js/translations*.js` and
+`tools/structured-data.js` (min and max), then rebuild.
 
 **Statistics.** `js/track.js` counts visits, picked dates, sent enquiries and
 WhatsApp clicks by language and by where the visitor came from (add

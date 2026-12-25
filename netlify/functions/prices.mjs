@@ -1,9 +1,9 @@
 /**
  * Eva Apartman — public "from €X" price (Netlify Function, no dependencies)
  * ---------------------------------------------------------------------------
- *   GET /api/prices  →  { from: 75 }   (lowest nightly price still to come, or null)
+ *   GET /api/prices  →  { from: 99 }   (lowest nightly price still to come, or null)
  *
- * js/main.js uses it to keep every "from €75" on the site in step with the
+ * js/main.js uses it to keep every "from €99" on the site in step with the
  * prices set in /admin. Netlify's CDN caches the answer for 10 minutes (and
  * keeps serving the last good one while it refreshes), so however many
  * visitors arrive, JSONBin sees only a handful of requests an hour — its free

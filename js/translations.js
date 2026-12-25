@@ -974,7 +974,7 @@
   /* ── Keys used for server-rendered <head> metadata ──── */
   var META = {
     "en": {
-      "index.metadesc": "Eva Apartman – holiday apartment from €75/night in Kućište, Pelješac. Wi-Fi, AC, fully-equipped kitchen, private terrace. Steps from the Adriatic. Book direct.",
+      "index.metadesc": "Eva Apartman – holiday apartment from €99/night in Kućište, Pelješac. Wi-Fi, AC, fully-equipped kitchen, private terrace. Steps from the Adriatic. Book direct.",
       "gallery.metadesc": "Browse all photos of Eva Apartman, interiors, the terrace with sea views, and the beautiful beaches of Pelješac.",
       "location.metadesc": "Eva Apartman is located at Perna 4, Kućište on the Pelješac peninsula, 1 min from the beach, 6 min from Orebić, and 6 min from the Korčula ferry.",
       "contact.metadesc": "Check availability and send a booking enquiry for Eva Apartman. Pick your dates on the live calendar and we'll be in touch.",
@@ -989,7 +989,7 @@
       "footer.sottomonte": "Sottomonte, real estate on Pelješac"
     },
     "hr": {
-      "index.metadesc": "Eva Apartman – apartman za odmor od 75 €/noć u Kućištu na Pelješcu. Wi-Fi, klima, potpuno opremljena kuhinja, privatna terasa. Nekoliko koraka od mora. Rezervirajte izravno.",
+      "index.metadesc": "Eva Apartman – apartman za odmor od 99 €/noć u Kućištu na Pelješcu. Wi-Fi, klima, potpuno opremljena kuhinja, privatna terasa. Nekoliko koraka od mora. Rezervirajte izravno.",
       "gallery.metadesc": "Pogledajte sve fotografije Eva Apartmana, interijer, terasu s pogledom na more i prekrasne plaže Pelješca.",
       "location.metadesc": "Eva Apartman nalazi se na adresi Perna 4, Kućište na poluotoku Pelješcu, 1 min do plaže, 6 min do Orebića i 6 min do trajekta za Korčulu.",
       "contact.metadesc": "Provjerite dostupnost i pošaljite upit za rezervaciju Eva Apartmana. Odaberite datume u kalendaru i javit ćemo vam se.",
@@ -1004,7 +1004,7 @@
       "footer.sottomonte": "Sottomonte, nekretnine na Pelješcu"
     },
     "pl": {
-      "index.metadesc": "Eva Apartman – apartament wakacyjny od 75 €/noc w Kućište na Pelješacu. Wi-Fi, klimatyzacja, w pełni wyposażona kuchnia, prywatny taras. Kilka kroków od Adriatyku. Rezerwuj bezpośrednio.",
+      "index.metadesc": "Eva Apartman – apartament wakacyjny od 99 €/noc w Kućište na Pelješacu. Wi-Fi, klimatyzacja, w pełni wyposażona kuchnia, prywatny taras. Kilka kroków od Adriatyku. Rezerwuj bezpośrednio.",
       "gallery.metadesc": "Przeglądaj wszystkie zdjęcia Eva Apartman, wnętrza, taras z widokiem na morze i piękne plaże Pelješaca.",
       "location.metadesc": "Eva Apartman znajduje się przy Perna 4 w Kućište na półwyspie Pelješac, 1 min od plaży, 6 min od Orebicia i 6 min od promu na Korčulę.",
       "contact.metadesc": "Sprawdź dostępność i wyślij zapytanie o rezerwację Eva Apartman. Wybierz terminy w kalendarzu, a my się odezwiemy.",
@@ -1019,7 +1019,7 @@
       "footer.sottomonte": "Sottomonte, nieruchomości na Pelješacu"
     },
     "de": {
-      "index.metadesc": "Eva Apartman – Ferienwohnung ab 75 €/Nacht in Kućište auf Pelješac. WLAN, Klimaanlage, voll ausgestattete Küche, private Terrasse. Wenige Schritte zur Adria. Direkt buchen.",
+      "index.metadesc": "Eva Apartman – Ferienwohnung ab 99 €/Nacht in Kućište auf Pelješac. WLAN, Klimaanlage, voll ausgestattete Küche, private Terrasse. Wenige Schritte zur Adria. Direkt buchen.",
       "gallery.metadesc": "Alle Fotos von Eva Apartman ansehen, Innenräume, die Terrasse mit Meerblick und die schönen Strände von Pelješac.",
       "location.metadesc": "Eva Apartman liegt in der Perna 4 in Kućište auf der Halbinsel Pelješac, 1 Min. zum Strand, 6 Min. nach Orebić und 6 Min. zur Fähre nach Korčula.",
       "contact.metadesc": "Prüfen Sie die Verfügbarkeit und senden Sie eine Buchungsanfrage für Eva Apartman. Wählen Sie Ihre Daten im Kalender, wir melden uns.",

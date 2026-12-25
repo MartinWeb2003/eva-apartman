@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ── "from €75" → lowest upcoming price set in /admin ────────────
+  // ── "from €99" → lowest upcoming price set in /admin ────────────
   // /api/prices (netlify/functions/prices.mjs) is CDN-cached, so this costs
   // almost nothing. If it can't be reached, the price built into the page stays.
   const fromEls = document.querySelectorAll('[data-price-from]');

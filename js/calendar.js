@@ -37,7 +37,7 @@ const Calendar = (() => {
     return LANG_LOCALE[pageLang()] || 'en-GB';
   }
 
-  /** €75 / 75 € etc., following the page's language. */
+  /** €99 / 99 € etc., following the page's language. */
   function money(n) {
     const cents = n % 1 !== 0;
     return new Intl.NumberFormat(getLocale(), {

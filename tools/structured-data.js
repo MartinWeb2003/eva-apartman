@@ -93,7 +93,7 @@ function lodgingBusiness({ lang, reviews, images }) {
     logo: abs('/images/Ap_Eva_logo_800x800px-transparent.png'),
     telephone: TELEPHONE,
     email: EMAIL,
-    priceRange: '€75–€120',
+    priceRange: '€99–€180',
     currenciesAccepted: 'EUR',
     address: ADDRESS,
     geo: GEO,
@@ -113,9 +113,9 @@ function lodgingBusiness({ lang, reviews, images }) {
       availability: 'https://schema.org/InStock',
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
-        price: '75',
-        minPrice: '75',
-        maxPrice: '120',
+        price: '99',
+        minPrice: '99',
+        maxPrice: '180',
         priceCurrency: 'EUR',
         unitCode: 'DAY',
         unitText: 'night'

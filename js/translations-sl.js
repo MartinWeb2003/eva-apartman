@@ -42,7 +42,7 @@
 
     /* ── Home ────────────────────────────────────────── */
     'index.title':          'Eva Apartman – vaš oddih ob morju na Pelješcu',
-    'index.metadesc':       'Eva Apartman – počitniški apartma od 75 € na noč v Kućištu na Pelješcu. Wi-Fi, klima, popolnoma opremljena kuhinja, zasebna terasa. Tik ob Jadranu. Rezervirajte neposredno.',
+    'index.metadesc':       'Eva Apartman – počitniški apartma od 99 € na noč v Kućištu na Pelješcu. Wi-Fi, klima, popolnoma opremljena kuhinja, zasebna terasa. Tik ob Jadranu. Rezervirajte neposredno.',
     'index.ogalt':          'Notranjost apartmaja Eva v Kućištu na Pelješcu',
     'index.hero.h1':        'Pogled na Korčulo, plaža takoj čez cesto',
     'index.hero.subtitle':  'Eva Apartman v Kućištu na Pelješcu, blizu Orebića: dve spalnici, do 5 gostov, zasebna terasa s pogledom na morje in brezplačno parkirišče.',
